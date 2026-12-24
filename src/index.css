@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700;
+  }
+}
+
+@keyframes runner-wall-scroll {
+  0% {
+    transform: translate3d(105vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-120px, 0, 0);
+  }
+}
+
+@keyframes runner-wall-scroll-delayed {
+  0% {
+    transform: translate3d(105vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-120px, 0, 0);
+  }
+}
+
+@keyframes runner-lane-bob {
+  0%, 28% {
+    transform: translate3d(0, 0, 0);
+  }
+  38%, 62% {
+    transform: translate3d(0, 74px, 0);
+  }
+  72%, 90% {
+    transform: translate3d(0, -74px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes runner-grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-40px, 0, 0);
+  }
+}
+
+.animate-wall-1 {
+  animation: runner-wall-scroll 3.2s linear infinite;
+}
+
+.animate-wall-2 {
+  animation: runner-wall-scroll-delayed 3.2s linear infinite;
+  animation-delay: -1.6s;
+}
+
+.animate-runner-bob {
+  animation: runner-lane-bob 6.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-grid-drift {
+  animation: runner-grid-drift 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

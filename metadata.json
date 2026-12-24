@@ -1,0 +1,6 @@
+{
+  "name": "Launchpad",
+  "description": "A clean, Vercel-ready web project starter with an interactive vercel.json configurator, deployment checklist, and customizable launch notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
