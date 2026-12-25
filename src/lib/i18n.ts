@@ -55,6 +55,8 @@ export interface UIStrings {
   pauseAria: string;
   resumeAria: string;
   menuAria: string;
+  optionsAria: string;
+  viewModeLabel: string;
 
   // Bug report & layout switcher
   needsFix: string;
@@ -102,7 +104,7 @@ export interface UIStrings {
   notFixedYet: (remaining: number) => string;
 
   // Topics & Difficulties
-  topics: Record<'Flexbox' | 'Grid' | 'Box Model' | 'HTML' | 'Positioning', string>;
+  topics: Record<'Syntax' | 'Flexbox' | 'Grid' | 'Box Model' | 'HTML' | 'Positioning', string>;
   difficulties: Record<'Easy' | 'Medium', string>;
 
   // Per-level translations
@@ -153,6 +155,8 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
     pauseAria: 'Pause game',
     resumeAria: 'Resume game',
     menuAria: 'Return to menu',
+    optionsAria: 'Options',
+    viewModeLabel: 'View',
 
     needsFix: 'Needs Fix',
     bugFixed: 'Bug Fixed',
@@ -203,6 +207,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
       `Not fixed yet — ${remaining} ${remaining === 1 ? 'step' : 'steps'} remaining.`,
 
     topics: {
+      Syntax: 'Syntax',
       Flexbox: 'Flexbox',
       Grid: 'Grid',
       'Box Model': 'Box Model',
@@ -216,6 +221,58 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
 
     levels: {
       1: {
+        title: 'Missing Closing Brace',
+        report:
+          'A single missing closing curly brace inside .topbar breaks the rest of the stylesheet, collapsing the entire Meridian Studio landing page.',
+        focusInstruction: 'Add the missing closing brace } at the bottom of the .topbar block.',
+        hint: 'Add a closing curly brace } on the line after border-bottom: 1px solid #e2e8f0;',
+        explanation:
+          'Every CSS rule that opens with { must close with }. Leaving it open swallows every rule that comes after it.',
+        steps: {
+          'close-brace': 'Close the .topbar rule with }',
+          'layout-restored': 'Restore the .hero and .topbar layout',
+        },
+      },
+      2: {
+        title: 'Missing Semicolon',
+        report:
+          'A missing semicolon after background breaks both the dark banner background and its white text color.',
+        focusInstruction: 'Add the missing semicolon ; at the end of the background line.',
+        hint: 'Add ; right after #102a43 so CSS separates background from color.',
+        explanation:
+          'Without a semicolon ; to end a declaration, CSS merges it with the next line and ignores both rules.',
+        steps: {
+          'banner-bg': 'Restore the dark blue banner background',
+          'banner-color': 'Restore white text color on .hero-banner',
+        },
+      },
+      3: {
+        title: 'Unclosed Heading Tag',
+        report:
+          'The <h1> heading is missing its closing slash /, turning the paragraph, button, and stats below it into huge heading text.',
+        focusInstruction: 'Add the missing slash / in the closing tag so it becomes </h1>.',
+        hint: 'Change the second <h1> to </h1> right after Pacific.',
+        explanation:
+          'Without the closing slash /, HTML opens a second heading tag that wraps the rest of the card inside giant bold heading styling.',
+        steps: {
+          'single-h1': 'Close the heading properly with </h1>',
+          'unwrap-body': 'Keep the paragraph outside the <h1> tag',
+        },
+      },
+      4: {
+        title: 'Unclosed CSS Comment',
+        report:
+          'A missing slash / at the end of a CSS comment hides the entire stylesheet from the browser, leaving the whole page completely unstyled.',
+        focusInstruction: 'Add the missing slash / at the end of the comment so it closes with */.',
+        hint: 'Change /* Product page layout styles * to /* Product page layout styles */',
+        explanation:
+          'A CSS comment starts with /* and ignores everything until it sees */. A missing slash disables your entire stylesheet.',
+        steps: {
+          'close-comment': 'Close the CSS comment with */',
+          'styles-active': 'Restore the product page styles',
+        },
+      },
+      5: {
         title: 'Cards Packed Left',
         report:
           'In the Meridian Studio landing page, the three service cards are pushed together on the left. Give them equal space between so they fit cleanly across the section.',
@@ -229,7 +286,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           'space-between': 'Set justify-content: space-between on .cards-row',
         },
       },
-      2: {
+      6: {
         title: 'Stacked Header Navigation',
         report:
           'On the Roast & Co. coffee roaster landing page, the header brand, navigation links, and Order button are stacked vertically instead of on one clean row.',
@@ -243,7 +300,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           row: 'Change flex-direction to row',
         },
       },
-      3: {
+      7: {
         title: 'Off-Center Hero Card',
         report:
           'On the North House coastal hotel landing page, the booking card sits stuck in the top-left corner instead of centered over the twilight ocean photo.',
@@ -257,7 +314,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           ai: 'Set align-items: center on .hero',
         },
       },
-      4: {
+      8: {
         title: 'Collapsed Pricing Grid',
         report:
           'On the Ledger Cloud pricing page, all three subscription plans are stretched vertically in one column instead of sitting side by side in 3 equal columns.',
@@ -271,7 +328,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           cols: 'Set grid-template-columns to repeat(3, 1fr)',
         },
       },
-      5: {
+      9: {
         title: 'Overflowing Newsletter Input',
         report:
           'In the Field Notes editorial landing page, the email input pokes past the right border of the white card because padding adds on top of its 100% width.',
@@ -284,7 +341,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           'border-box': 'Change box-sizing to border-box on .email-input',
         },
       },
-      6: {
+      10: {
         title: 'Broken Button Markup',
         report:
           'On the Kestrel Goods product landing page, "Add to Bag" is coded as a plain <div> instead of a real HTML <button>, breaking keyboard focus and accessibility.',
@@ -344,6 +401,8 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
     pauseAria: 'إيقاف مؤقت',
     resumeAria: 'متابعة اللعب',
     menuAria: 'العودة إلى القائمة',
+    optionsAria: 'خيارات',
+    viewModeLabel: 'العرض',
 
     needsFix: 'يحتاج إصلاحاً',
     bugFixed: 'تم الإصلاح',
@@ -399,6 +458,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
         : `لم يُصلح بعد — متبقي ${remaining} خطوات.`,
 
     topics: {
+      Syntax: 'الصياغة (Syntax)',
       Flexbox: 'فلكس بوكس',
       Grid: 'الشبكة',
       'Box Model': 'نموذج الصندوق',
@@ -412,6 +472,58 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
 
     levels: {
       1: {
+        title: 'قوس إغلاق مفقود',
+        report:
+          'نسيان قوس الإغلاق } داخل .topbar يعطّل باقي ملف CSS ويفسد تنسيق الصفحة بالكامل.',
+        focusInstruction: 'أضف قوس الإغلاق } المفقود في نهاية الكتلة .topbar.',
+        hint: 'أضف } في سطر جديد بعد border-bottom: 1px solid #e2e8f0;',
+        explanation:
+          'كل قاعدة CSS تفتح بقوس { يجب أن تغلق بقوس }، وإلا سيبتلع المتصفح جميع القواعد التي تليها.',
+        steps: {
+          'close-brace': 'أغلق قاعدة .topbar باستخدام }',
+          'layout-restored': 'استرجع تخطيط .topbar و .hero',
+        },
+      },
+      2: {
+        title: 'فاصلة منقوطة مفقودة',
+        report:
+          'نسيان الفاصلة المنقوطة ; بعد background يعطّل الخلفية الداكنة ولون النص الأبيض معاً.',
+        focusInstruction: 'أضف الفاصلة المنقوطة ; في نهاية سطر background.',
+        hint: 'أضف ; مباشرة بعد #102a43 ليفصل CSS بين الخلفية ولون النص.',
+        explanation:
+          'عند نسيان الفاصلة المنقوطة ; يدمج المتصفح السطرين معاً ويتجاهل الخاصيتين بالكامل.',
+        steps: {
+          'banner-bg': 'استرجع خلفية البانر الزرقاء الداكنة',
+          'banner-color': 'استرجع لون النص الأبيض داخل .hero-banner',
+        },
+      },
+      3: {
+        title: 'وسم عنوان غير مغلق',
+        report:
+          'وسم العنوان <h1> ينقصه الشرطة المائلة / للإغلاق، مما يحوّل الفقرة والزر أسفله إلى عنوان ضخم.',
+        focusInstruction: 'أضف الشرطة المائلة / في الوسم الثاني ليصبح </h1>.',
+        hint: 'غيّر الوسم الثاني من <h1> إلى </h1> بعد كلمة Pacific.',
+        explanation:
+          'بدون الشرطة المائلة / يفتح المتصفح عنواناً جديداً يبتلع باقي عناصر البطاقة بتنسيق العنوان الكبير.',
+        steps: {
+          'single-h1': 'أغلق العنوان بشكل صحيح باستخدام </h1>',
+          'unwrap-body': 'أبقِ الفقرة خارج وسم <h1>',
+        },
+      },
+      4: {
+        title: 'تعليق CSS غير مغلق',
+        report:
+          'نسيان الشرطة المائلة / في نهاية تعليق CSS يخفي ملف التنسيق بالكامل فتظهر الصفحة بدون أي تصميم.',
+        focusInstruction: 'أضف الشرطة المائلة / في نهاية التعليق ليُغلق بـ */.',
+        hint: 'غيّر /* Product page layout styles * إلى /* Product page layout styles */',
+        explanation:
+          'تعليق CSS يبدأ بـ /* ويتجاهل كل شيء بعده حتى يجد */. نسيان / يعطّل ملف التصميم كله.',
+        steps: {
+          'close-comment': 'أغلق تعليق CSS باستخدام */',
+          'styles-active': 'استرجع تنسيقات صفحة المنتج',
+        },
+      },
+      5: {
         title: 'البطاقات ملتصقة باليسار',
         report:
           'في صفحة Meridian Studio، البطاقات الثلاث مضغوطة نحو اليسار بدون فراغات. أضف مسافات متساوية بينها لتتوزع بشكل متناسق على عرض القسم.',
@@ -425,7 +537,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           'space-between': 'اضبط justify-content: space-between داخل .cards-row',
         },
       },
-      2: {
+      6: {
         title: 'شريط التنقل متكدس عمودياً',
         report:
           'في صفحة مقهى Roast & Co.، تظهر العلامة التجارية والروابط وزر الطلب فوق بعضها عمودياً بدلاً من صف واحد مرتب.',
@@ -439,7 +551,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           row: 'غيّر flex-direction إلى row',
         },
       },
-      3: {
+      7: {
         title: 'بطاقة الحجز غير متمركزة',
         report:
           'في صفحة فندق North House الساحلي، بطاقة الحجز عالقة في الزاوية العلوية اليسرى بدلاً من توسطها فوق صورة البحر.',
@@ -453,7 +565,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           ai: 'اضبط align-items: center داخل .hero',
         },
       },
-      4: {
+      8: {
         title: 'شبكة الأسعار في عمود واحد',
         report:
           'في صفحة أسعار Ledger Cloud، تظهر الباقات الثلاث فوق بعضها في عمود واحد بدلاً من 3 أعمدة متساوية جنباً إلى جنب.',
@@ -467,7 +579,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           cols: 'اضبط grid-template-columns على repeat(3, 1fr)',
         },
       },
-      5: {
+      9: {
         title: 'حقل البريد يخرج خارج البطاقة',
         report:
           'في صفحة النشرة Field Notes، يمتد حقل البريد الإلكتروني خارج الحد الأيمن للبطاقة لأن الحشوة تُضاف فوق عرض 100%.',
@@ -480,7 +592,7 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
           'border-box': 'غيّر box-sizing إلى border-box داخل .email-input',
         },
       },
-      6: {
+      10: {
         title: 'وسم زر غير صحيح في HTML',
         report:
           'في صفحة منتج Kestrel Goods، زر "Add to Bag" مكتوب كوسم <div> عادي بدلاً من <button>، مما يعطّل التركيز بلوحة المفاتيح وإمكانية الوصول.',

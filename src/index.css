@@ -4,12 +4,52 @@
   --font-display: "Bricolage Grotesque", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Crisp Light Theme with Transit Line Palette (Blue #0062CF/#008EB7, Orange #EB6800, Green #009952, Red #D82233) */
+  --color-canvas: #FFFFFF;
+  --color-editor: #FAFBFD;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F2F6FA;
+  --color-line: #E2E8F0;
+  --color-line-soft: #EDF1F5;
+  --color-ink: #111827;
+  --color-ink-muted: #4B5563;
+  --color-ink-subtle: #6B7280;
+
+  /* Exact user transit colors + accessible readable text shades for light mode */
+  --color-accent: #0062CF;
+  --color-accent-hover: #0052AD;
+  --color-accent-soft: #008EB7;
+
+  --color-cyan: #008EB7;
+  --color-cyan-soft: #006B8C;
+  --color-yellow: #EB6800;
+  --color-yellow-soft: #B84E00;
+  --color-orange: #EB6800;
+  --color-orange-soft: #B84E00;
+  --color-green: #009952;
+  --color-green-hover: #007E43;
+  --color-green-soft: #00753F;
+  --color-red: #D82233;
+  --color-red-hover: #B91C2B;
+  --color-red-soft: #C01C2B;
+
+  /* Semantic aliases */
+  --color-sage: #009952;
+  --color-sage-hover: #007E43;
+  --color-sage-soft: #00753F;
+  --color-ochre-soft: #B84E00;
+  --color-rose: #D82233;
+  --color-rose-hover: #B91C2B;
+  --color-rose-soft: #C01C2B;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
   }
 
   h1,
@@ -24,13 +64,13 @@
   input,
   textarea,
   select {
-    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft;
   }
 }
 
 @keyframes runner-wall-scroll {
   0% {
-    transform: translate3d(105vw, 0, 0);
+    transform: translate3d(calc(100cqw + 60px), 0, 0);
   }
   100% {
     transform: translate3d(-120px, 0, 0);
@@ -39,7 +79,7 @@
 
 @keyframes runner-wall-scroll-delayed {
   0% {
-    transform: translate3d(105vw, 0, 0);
+    transform: translate3d(calc(100cqw + 60px), 0, 0);
   }
   100% {
     transform: translate3d(-120px, 0, 0);

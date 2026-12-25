@@ -8,7 +8,7 @@ export interface BugLevel {
   id: number;
   title: string;
   siteUrl: string;
-  topic: 'Flexbox' | 'Grid' | 'Box Model' | 'HTML' | 'Positioning';
+  topic: 'Syntax' | 'Flexbox' | 'Grid' | 'Box Model' | 'HTML' | 'Positioning';
   difficulty: 'Easy' | 'Medium';
   report: string;
   initialTab: 'html' | 'css';
@@ -145,6 +145,564 @@ export function buildPreviewSrcDoc(html: string, css: string): string {
 export const BUG_LEVELS: BugLevel[] = [
   {
     id: 1,
+    title: 'Missing Closing Brace',
+    siteUrl: 'meridian-studio.local',
+    topic: 'Syntax',
+    difficulty: 'Easy',
+    report:
+      'A single missing closing curly brace inside .topbar breaks the rest of the stylesheet, collapsing the entire Meridian Studio landing page.',
+    initialTab: 'css',
+    focusFile: 'css',
+    focusSelector: '.topbar',
+    focusInstruction: 'Add the missing closing brace } at the bottom of the .topbar block.',
+    focusBlock: `.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;`,
+    focusSearchText: 'border-bottom: 1px solid #e2e8f0;',
+    focusLineMatches: ['border-bottom: 1px solid #e2e8f0;'],
+    starterHtml: `<div class="page">
+  <header class="topbar">
+    <a class="brand" href="#top">Meridian</a>
+    <nav class="nav">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#team">Team</a>
+    </nav>
+    <button class="nav-cta" type="button">Start Project</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Copenhagen · Design Studio</p>
+      <h1>Websites crafted with clarity.</h1>
+      <p class="lead">
+        Our small studio designs and builds fast, calm interfaces for ambitious teams.
+      </p>
+      <button class="primary" type="button">View Work</button>
+    </div>
+    <img
+      class="hero-img"
+      src="${IMG_MERIDIAN}"
+      alt="Designer working on laptop in a sunlit architectural studio"
+    />
+  </section>
+</div>`,
+    starterCss: `.page {
+  min-height: 100vh;
+  background: #f4f6f9;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+
+.brand {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  font-size: 13px;
+  color: #475569;
+  text-decoration: none;
+}
+
+.nav-cta {
+  padding: 8px 14px;
+  background: #0062cf;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 34px 28px;
+  background: #ffffff;
+}
+
+.hero-copy {
+  flex: 1;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0062cf;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.15;
+  color: #0f172a;
+}
+
+.lead {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.primary {
+  padding: 9px 16px;
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-img {
+  width: 245px;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: #e2e8f0;
+}`,
+    hint: 'Add a closing curly brace } on the line after border-bottom: 1px solid #e2e8f0;',
+    explanation: 'Every CSS rule that opens with { must close with }. Leaving it open swallows every rule that comes after it.',
+    steps: [
+      {
+        id: 'close-brace',
+        label: 'Close the .topbar rule with }',
+        check: (_doc, _html, css) => {
+          const open = (css.match(/\{/g) ?? []).length;
+          const close = (css.match(/\}/g) ?? []).length;
+          return open > 0 && open === close;
+        },
+      },
+      {
+        id: 'layout-restored',
+        label: 'Restore the .hero and .topbar layout',
+        check: (doc) => {
+          const topbar = doc.querySelector('.topbar');
+          const hero = doc.querySelector('.hero');
+          return Boolean(
+            topbar &&
+              hero &&
+              doc.defaultView?.getComputedStyle(topbar).display === 'flex' &&
+              doc.defaultView?.getComputedStyle(hero).display === 'flex'
+          );
+        },
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: 'Missing Semicolon',
+    siteUrl: 'roast-and-co.local',
+    topic: 'Syntax',
+    difficulty: 'Easy',
+    report:
+      'A missing semicolon after background breaks both the dark banner background and its white text color.',
+    initialTab: 'css',
+    focusFile: 'css',
+    focusSelector: '.hero-banner',
+    focusInstruction: 'Add the missing semicolon ; at the end of the background line.',
+    focusBlock: `.hero-banner {
+  background: #102a43
+  color: #ffffff;
+  padding: 32px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}`,
+    focusSearchText: 'background: #102a43',
+    focusLineMatches: ['background: #102a43'],
+    starterHtml: `<div class="site">
+  <header class="topbar">
+    <strong class="brand">Roast &amp; Co.</strong>
+    <span class="meta">Freshly Roasted · Portland</span>
+  </header>
+
+  <section class="hero-banner">
+    <div class="copy">
+      <p class="kicker">Morning Harvest</p>
+      <h1>Small-batch coffee shipped the next day.</h1>
+      <p class="desc">Picked at peak ripeness from family farms and roasted every Tuesday.</p>
+      <button class="cta" type="button">Shop Coffee</button>
+    </div>
+    <img class="photo" src="${IMG_ROAST}" alt="Specialty pour-over coffee brewed with a copper kettle" />
+  </section>
+</div>`,
+    starterCss: `.site {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 26px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.brand {
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.meta {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.hero-banner {
+  background: #102a43
+  color: #ffffff;
+  padding: 32px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.copy {
+  flex: 1;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7cc8df;
+}
+
+.copy h1 {
+  margin: 0 0 10px;
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+.desc {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+.cta {
+  padding: 9px 16px;
+  background: #eb6800;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.photo {
+  width: 230px;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}`,
+    hint: 'Add ; right after #102a43 so CSS separates background from color.',
+    explanation: 'Without a semicolon ; to end a declaration, CSS merges it with the next line and ignores both rules.',
+    steps: [
+      {
+        id: 'banner-bg',
+        label: 'Restore the dark blue banner background',
+        check: (doc) => {
+          const banner = doc.querySelector('.hero-banner');
+          return Boolean(
+            banner && doc.defaultView?.getComputedStyle(banner).backgroundColor === 'rgb(16, 42, 67)'
+          );
+        },
+      },
+      {
+        id: 'banner-color',
+        label: 'Restore white text color on .hero-banner',
+        check: (doc) => {
+          const banner = doc.querySelector('.hero-banner');
+          return Boolean(
+            banner && doc.defaultView?.getComputedStyle(banner).color === 'rgb(255, 255, 255)'
+          );
+        },
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: 'Unclosed Heading Tag',
+    siteUrl: 'north-house.local',
+    topic: 'Syntax',
+    difficulty: 'Easy',
+    report:
+      'The <h1> heading is missing its closing slash /, turning the paragraph, button, and stats below it into huge heading text.',
+    initialTab: 'html',
+    focusFile: 'html',
+    focusSelector: '<h1>',
+    focusInstruction: 'Add the missing slash / in the closing tag so it becomes </h1>.',
+    focusBlock: `      <h1>Quiet stays facing the Pacific.<h1>`,
+    focusSearchText: '<h1>Quiet stays facing the Pacific.<h1>',
+    focusLineMatches: ['Quiet stays facing the Pacific.'],
+    starterHtml: `<div class="page">
+  <header class="header">
+    <span class="logo">North House</span>
+    <span class="meta">Big Sur · California Coast</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <p class="eyebrow">Autumn Availability</p>
+      <h1>Quiet stays facing the Pacific.<h1>
+      <p class="body-copy">Twelve oceanfront cedar suites with morning bakery delivery and quiet coastal trails.</p>
+      <button class="cta" type="button">Check Dates</button>
+    </div>
+  </section>
+</div>`,
+    starterCss: `.page {
+  min-height: 100vh;
+  background: #0c1f33;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 26px;
+  background: #0c1f33;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.meta {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 315px;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(12, 31, 51, 0.42), rgba(12, 31, 51, 0.56)),
+    url('${IMG_HOTEL}') center / cover no-repeat;
+}
+
+.hero-card {
+  max-width: 360px;
+  padding: 26px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  color: #0f172a;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0062cf;
+}
+
+.hero-card h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.body-copy {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.cta {
+  padding: 10px 20px;
+  background: #0c1f33;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}`,
+    hint: 'Change the second <h1> to </h1> right after Pacific.',
+    explanation: 'Without the closing slash /, HTML opens a second heading tag that wraps the rest of the card inside giant bold heading styling.',
+    steps: [
+      {
+        id: 'single-h1',
+        label: 'Close the heading properly with </h1>',
+        check: (doc) => doc.querySelectorAll('h1').length === 1,
+      },
+      {
+        id: 'unwrap-body',
+        label: 'Keep the paragraph outside the <h1> tag',
+        check: (doc) => {
+          const h1 = doc.querySelector('h1');
+          const copy = doc.querySelector('.body-copy');
+          return Boolean(h1 && copy && !h1.contains(copy));
+        },
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: 'Unclosed CSS Comment',
+    siteUrl: 'kestrel-goods.local',
+    topic: 'Syntax',
+    difficulty: 'Easy',
+    report:
+      'A missing slash / at the end of a CSS comment hides the entire stylesheet from the browser, leaving the whole page completely unstyled.',
+    initialTab: 'css',
+    focusFile: 'css',
+    focusSelector: '/* ... *',
+    focusInstruction: 'Add the missing slash / at the end of the comment so it closes with */.',
+    focusBlock: `/* Product page layout styles *`,
+    focusSearchText: '/* Product page layout styles *',
+    focusLineMatches: ['/* Product page layout styles'],
+    starterHtml: `<div class="page">
+  <header class="header">
+    <strong>Kestrel Goods</strong>
+    <nav>
+      <a href="#packs">Packs</a>
+      <a href="#materials">Materials</a>
+    </nav>
+  </header>
+
+  <main class="product-layout">
+    <img class="pack-img" src="${IMG_PACK}" alt="Slate-green waxed canvas daypack with leather straps" />
+    <div class="details">
+      <p class="eyebrow">Weatherproof Collection</p>
+      <h1>Summit Canvas Pack</h1>
+      <p class="price">$94.00</p>
+      <button class="buy-btn" type="button">Add to Bag</button>
+    </div>
+  </main>
+</div>`,
+    starterCss: `/* Product page layout styles *
+.page {
+  min-height: 100vh;
+  background: #f4f6f9;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 26px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.header nav {
+  display: flex;
+  gap: 18px;
+}
+
+.header a {
+  color: #475569;
+  text-decoration: none;
+}
+
+.product-layout {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 36px 26px;
+}
+
+.pack-img {
+  width: 240px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.details {
+  flex: 1;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #009952;
+}
+
+.details h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: #0f172a;
+}
+
+.price {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.buy-btn {
+  width: 100%;
+  padding: 11px 16px;
+  background: #0062cf;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}`,
+    hint: 'Change /* Product page layout styles * to /* Product page layout styles */',
+    explanation: 'A CSS comment starts with /* and ignores everything until it sees */. A missing slash disables your entire stylesheet.',
+    steps: [
+      {
+        id: 'close-comment',
+        label: 'Close the CSS comment with */',
+        check: (_doc, _html, css) => css.includes('*/'),
+      },
+      {
+        id: 'styles-active',
+        label: 'Restore the product page styles',
+        check: (doc) => {
+          const layout = doc.querySelector('.product-layout');
+          return Boolean(layout && doc.defaultView?.getComputedStyle(layout).display === 'flex');
+        },
+      },
+    ],
+  },
+  {
+    id: 5,
     title: 'Cards Packed Left',
     siteUrl: 'meridian-studio.local',
     topic: 'Flexbox',
@@ -421,7 +979,7 @@ export const BUG_LEVELS: BugLevel[] = [
     ],
   },
   {
-    id: 2,
+    id: 6,
     title: 'Stacked Header Navigation',
     siteUrl: 'roast-and-co.local',
     topic: 'Flexbox',
@@ -630,7 +1188,7 @@ export const BUG_LEVELS: BugLevel[] = [
     ],
   },
   {
-    id: 3,
+    id: 7,
     title: 'Off-Center Hero Card',
     siteUrl: 'north-house.local',
     topic: 'Flexbox',
@@ -793,7 +1351,7 @@ export const BUG_LEVELS: BugLevel[] = [
     ],
   },
   {
-    id: 4,
+    id: 8,
     title: 'Collapsed Pricing Grid',
     siteUrl: 'ledger-cloud.local',
     topic: 'Grid',
@@ -1015,7 +1573,7 @@ export const BUG_LEVELS: BugLevel[] = [
     ],
   },
   {
-    id: 5,
+    id: 9,
     title: 'Overflowing Newsletter Input',
     siteUrl: 'field-notes.local',
     topic: 'Box Model',
@@ -1166,7 +1724,7 @@ export const BUG_LEVELS: BugLevel[] = [
     ],
   },
   {
-    id: 6,
+    id: 10,
     title: 'Broken Button Markup',
     siteUrl: 'kestrel-goods.local',
     topic: 'HTML',
