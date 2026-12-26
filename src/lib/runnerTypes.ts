@@ -63,3 +63,48 @@ export function saveGameStats(stats: GameStats) {
     // Ignore storage quota issues
   }
 }
+
+export interface SavedProgress {
+  levelIndex: number;
+  score: number;
+  streak: number;
+  maxStreak: number;
+  fixedCount: number;
+  hintsUsed: number;
+}
+
+export const PROGRESS_STORAGE_KEY = 'launchpad_css_bugfix_progress_v1';
+
+export function loadSavedProgress(): SavedProgress | null {
+  try {
+    const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SavedProgress>;
+    if (typeof parsed.levelIndex !== 'number' || parsed.levelIndex < 0) {
+      return null;
+    }
+    return {
+      levelIndex: Math.floor(parsed.levelIndex),
+      score: typeof parsed.score === 'number' && parsed.score >= 0 ? Math.floor(parsed.score) : 0,
+      streak: typeof parsed.streak === 'number' && parsed.streak >= 0 ? Math.floor(parsed.streak) : 0,
+      maxStreak: typeof parsed.maxStreak === 'number' && parsed.maxStreak >= 0 ? Math.floor(parsed.maxStreak) : 0,
+      fixedCount: typeof parsed.fixedCount === 'number' && parsed.fixedCount >= 0 ? Math.floor(parsed.fixedCount) : 0,
+      hintsUsed: typeof parsed.hintsUsed === 'number' && parsed.hintsUsed >= 0 ? Math.floor(parsed.hintsUsed) : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveSavedProgress(progress: SavedProgress | null) {
+  try {
+    if (!progress) {
+      window.localStorage.removeItem(PROGRESS_STORAGE_KEY);
+      return;
+    }
+    window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Ignore storage quota issues
+  }
+}
+

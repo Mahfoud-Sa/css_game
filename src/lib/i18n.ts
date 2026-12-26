@@ -36,6 +36,25 @@ export interface UIStrings {
   cancel: string;
   thanksForPlaying: string;
   backToHome: string;
+  continueRun: (bugNumber: number, total: number) => string;
+
+  // Auth
+  signIn: string;
+  createAccount: string;
+  signOut: string;
+  authSubtitle: string;
+  displayNameLabel: string;
+  displayNamePlaceholder: string;
+  emailLabel: string;
+  passwordLabel: string;
+  passwordPlaceholder: string;
+  pleaseWait: string;
+  close: string;
+  authDbUnavailable: string;
+  authGenericError: string;
+  signInWithGoogle: string;
+  orDivider: string;
+  googleSignInCancelled: string;
 
   // Language switcher
   switchLanguageAria: string;
@@ -138,6 +157,25 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
     cancel: 'Cancel',
     thanksForPlaying: 'Thanks for playing.',
     backToHome: 'Back to Home',
+    continueRun: (bugNumber, total) => `Continue (${bugNumber}/${total})`,
+
+    signIn: 'Sign In',
+    createAccount: 'Create Account',
+    signOut: 'Sign Out',
+    authSubtitle: 'Sign in to save your progress and scores across devices.',
+    displayNameLabel: 'Name',
+    displayNamePlaceholder: 'Your name',
+    emailLabel: 'Email',
+    passwordLabel: 'Password',
+    passwordPlaceholder: 'At least 8 characters',
+    pleaseWait: 'Please wait...',
+    close: 'Close',
+    authDbUnavailable:
+      'Accounts require a connected PostgreSQL database. You can keep playing with local browser saves for now.',
+    authGenericError: 'Something went wrong. Please try again.',
+    signInWithGoogle: 'Sign in with Google',
+    orDivider: 'or',
+    googleSignInCancelled: 'Google sign-in was cancelled or blocked. Please allow pop-ups and try again.',
 
     switchLanguageAria: 'Switch language to Arabic',
     languageLabel: 'EN',
@@ -384,6 +422,25 @@ export const TRANSLATIONS: Record<Language, UIStrings> = {
     cancel: 'إلغاء',
     thanksForPlaying: 'شكراً للعب!',
     backToHome: 'العودة للرئيسية',
+    continueRun: (bugNumber, total) => `متابعة (${bugNumber}/${total})`,
+
+    signIn: 'تسجيل الدخول',
+    createAccount: 'إنشاء حساب',
+    signOut: 'تسجيل الخروج',
+    authSubtitle: 'سجّل الدخول لحفظ تقدمك ونتائجك عبر جميع الأجهزة.',
+    displayNameLabel: 'الاسم',
+    displayNamePlaceholder: 'اسمك',
+    emailLabel: 'البريد الإلكتروني',
+    passwordLabel: 'كلمة المرور',
+    passwordPlaceholder: '8 أحرف على الأقل',
+    pleaseWait: 'يرجى الانتظار...',
+    close: 'إغلاق',
+    authDbUnavailable:
+      'تتطلب الحسابات ربط قاعدة بيانات PostgreSQL. يمكنك متابعة اللعب والحفظ محلياً في المتصفح الآن.',
+    authGenericError: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.',
+    signInWithGoogle: 'تسجيل الدخول بحساب Google',
+    orDivider: 'أو',
+    googleSignInCancelled: 'تم إلغاء تسجيل الدخول بحساب Google أو حظره. يرجى السماح بالنوافذ المنبثقة والمحاولة مجدداً.',
 
     switchLanguageAria: 'التبديل إلى اللغة الإنجليزية',
     languageLabel: 'AR',

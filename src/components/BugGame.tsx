@@ -14,6 +14,7 @@ import {
   Play,
   RotateCcw,
   SlidersHorizontal,
+  User,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -35,7 +36,7 @@ import {
   getTargetLineOffsets,
 } from '../lib/bugLevels';
 import { Language, TRANSLATIONS } from '../lib/i18n';
-import { RunSummary } from '../lib/runnerTypes';
+import { RunSummary, SavedProgress } from '../lib/runnerTypes';
 
 type EditorPosition = 'left' | 'right' | 'top' | 'bottom';
 
@@ -69,6 +70,11 @@ interface BugGameProps {
   soundEnabled: boolean;
   language: Language;
   isPaused: boolean;
+  initialProgress?: SavedProgress | null;
+  userDisplayName?: string | null;
+  onOpenAuth?: () => void;
+  onSignOut?: () => void;
+  onProgressChange?: (progress: SavedProgress) => void;
   onTogglePause: () => void;
   onToggleSound: () => void;
   onToggleLanguage: () => void;
@@ -82,6 +88,11 @@ export function BugGame({
   soundEnabled,
   language,
   isPaused,
+  initialProgress,
+  userDisplayName,
+  onOpenAuth,
+  onSignOut,
+  onProgressChange,
   onTogglePause,
   onToggleSound,
   onToggleLanguage,
@@ -93,10 +104,15 @@ export function BugGame({
   const isRtl = language === 'ar';
   const uiDir = isRtl ? 'rtl' : 'ltr';
 
-  const [levelIndex, setLevelIndex] = useState(0);
+  const totalBugs = BUG_LEVELS.length;
+  const clampedStartIndex =
+    initialProgress && initialProgress.levelIndex >= 0 && initialProgress.levelIndex < totalBugs
+      ? initialProgress.levelIndex
+      : 0;
+
+  const [levelIndex, setLevelIndex] = useState(clampedStartIndex);
   const currentLevel = BUG_LEVELS[levelIndex];
   const levelText = t.levels[currentLevel.id];
-  const totalBugs = BUG_LEVELS.length;
 
   const [activeTab, setActiveTab] = useState<'html' | 'css'>(currentLevel.focusFile);
   const [editorView, setEditorView] = useState<'focus' | 'full'>('focus');
@@ -112,11 +128,11 @@ export function BugGame({
   const [attemptRemaining, setAttemptRemaining] = useState<number | null>(null);
   const [showOptions, setShowOptions] = useState(false);
 
-  const [score, setScore] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [maxStreak, setMaxStreak] = useState(0);
-  const [fixedCount, setFixedCount] = useState(0);
-  const [hintsUsed, setHintsUsed] = useState(0);
+  const [score, setScore] = useState(initialProgress?.score ?? 0);
+  const [streak, setStreak] = useState(initialProgress?.streak ?? 0);
+  const [maxStreak, setMaxStreak] = useState(initialProgress?.maxStreak ?? 0);
+  const [fixedCount, setFixedCount] = useState(initialProgress?.fixedCount ?? 0);
+  const [hintsUsed, setHintsUsed] = useState(initialProgress?.hintsUsed ?? 0);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const editorRef = useRef<HTMLTextAreaElement>(null);
@@ -322,9 +338,18 @@ export function BugGame({
       });
     } else {
       playLevelComplete(soundEnabled);
-      loadLevel(levelIndex + 1);
+      const nextIndex = levelIndex + 1;
+      onProgressChange?.({
+        levelIndex: nextIndex,
+        score,
+        streak,
+        maxStreak,
+        fixedCount,
+        hintsUsed,
+      });
+      loadLevel(nextIndex);
     }
-  }, [bestScore, fixedCount, hintsUsed, isFixed, levelIndex, loadLevel, maxStreak, onGameOver, score, soundEnabled, totalBugs]);
+  }, [bestScore, fixedCount, hintsUsed, isFixed, levelIndex, loadLevel, maxStreak, onGameOver, onProgressChange, score, soundEnabled, streak, totalBugs]);
 
   const handleEditorKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Tab') {
@@ -614,6 +639,44 @@ export function BugGame({
                     </button>
                   </div>
                 </div>
+
+                {/* Account */}
+                {(onOpenAuth || onSignOut) && (
+                  <div className="border-t border-line-soft pt-2">
+                    {userDisplayName && onSignOut ? (
+                      <div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink truncate">
+                          <User className="w-3.5 h-3.5 text-accent-soft shrink-0" aria-hidden="true" />
+                          <span className="truncate">{userDisplayName}</span>
+                        </span>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setShowOptions(false);
+                            onSignOut();
+                          }}
+                          className="text-[11px] font-medium text-ink-muted hover:text-ink transition-colors cursor-pointer shrink-0"
+                        >
+                          {t.signOut}
+                        </button>
+                      </div>
+                    ) : onOpenAuth ? (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setShowOptions(false);
+                          onOpenAuth();
+                        }}
+                        className="flex items-center gap-2 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-accent-soft hover:bg-surface-hover transition-colors cursor-pointer"
+                      >
+                        <User className="w-3.5 h-3.5" aria-hidden="true" />
+                        {t.signIn}
+                      </button>
+                    ) : null}
+                  </div>
+                )}
 
                 {/* Reset & Home */}
                 <div className="border-t border-line-soft pt-2 space-y-0.5">
